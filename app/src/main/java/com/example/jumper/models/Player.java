@@ -27,6 +27,11 @@ public class Player extends GameCharacter {
         jumpFlag = true;
     }
 
+    public void highJump() {
+        ySpeed = 14.0f;
+        jumpFlag = true;
+    }
+
     public int getPoint() {
         return point;
     }

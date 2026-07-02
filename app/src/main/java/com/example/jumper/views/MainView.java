@@ -19,6 +19,7 @@ import com.example.jumper.models.GameCharacter;
 import com.example.jumper.models.MovingPlatform;
 import com.example.jumper.models.Platform;
 import com.example.jumper.models.Player;
+import com.example.jumper.models.Spring;
 import com.example.jumper.models.Ufo;
 import com.example.jumper.models.World;
 
@@ -62,6 +63,7 @@ public class MainView extends BaseView {
 
     private List<ImageView> platformImageViewList;
     private List<ImageView> coinImageViewList;
+    private List<ImageView> springImageViewList;
     private List<ImageView> movingPlatformImageViewList;
     private List<ImageView> brokenPlatformImageViewList;
     private List<ImageView> ufoImageViewList;
@@ -112,6 +114,14 @@ public class MainView extends BaseView {
             ImageView coinImageView = new ImageView(context);
             coinImageViewList.add(coinImageView);
             constraintLayout.addView(coinImageView);
+        }
+
+        // spring
+        springImageViewList = new LinkedList<>();
+        for (int i = 0; i < World.SPRING_COUNTS; i++) {
+            ImageView springImageView = new ImageView(context);
+            springImageViewList.add(springImageView);
+            constraintLayout.addView(springImageView);
         }
 
         // castle
@@ -210,6 +220,12 @@ public class MainView extends BaseView {
             }
         }
 
+        for (int i = 0; i < World.SPRING_COUNTS; i++) {
+            Spring spring = world.getSpringList().get(i);
+            ImageView springImageView = springImageViewList.get(i);
+            drawGameCharacter(spring, platformImage, springImageView);
+        }
+
         Castle castle = world.getCastle();
         drawGameCharacter(castle, castleImage, castleImageView);
 
@@ -267,11 +283,11 @@ public class MainView extends BaseView {
         }
 
         // GameEndの表示
-        scoreTextView.setText("Score: " + player.getPoint());
-        scoreTextView.setTextSize(24);
-        scoreTextView.setTextColor(Color.BLACK);
+        scoreTextView.setText(String.valueOf(player.getPoint()));
+        scoreTextView.setTextSize(32);
+        scoreTextView.setTextColor(Color.BLUE);
         scoreTextView.setVisibility(View.VISIBLE);
-        drawTextView(20, canvasBaseY + canvasHeight - 40, scoreTextView);
+        drawTextViewRight(canvasBaseX + canvasWidth - 20, canvasBaseY + canvasHeight - 40, scoreTextView);
 
         if (player.isDead()) {
             gameEndTextView.setText("Game Over !!");

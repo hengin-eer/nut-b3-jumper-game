@@ -9,6 +9,7 @@ public class World {
     public static final int BROKEN_PLATFORM_COUNTS = 5;
     public static final int UFO_COUNTS = 6;
     public static final int COIN_COUNTS = 7;
+    public static final int SPRING_COUNTS = 3;
 
     private Player player;
     // private Platform platform;
@@ -21,6 +22,7 @@ public class World {
     private List<BrokenPlatform> brokenPlatformList;
     private List<Ufo> ufoList;
     private List<Coin> coinList;
+    private List<Spring> springList;
 
     public World() {
         player = new Player(0, 60);
@@ -61,6 +63,12 @@ public class World {
             coinList.add(coin);
         }
 
+        springList = new LinkedList<>();
+        for (int i = 0; i < SPRING_COUNTS; i++) {
+            Spring spring = new Spring(1800 + i * 1800);
+            springList.add(spring);
+        }
+
         // オブジェクトの接続
         // NOTE: 主に接触判定のため
         // platform.setPlayer(player);
@@ -69,6 +77,7 @@ public class World {
         // brokenPlatform.setPlayer(player);
         castle.setPlayer(player);
         coinList.stream().forEach(coin -> coin.setPlayer(player));
+        springList.stream().forEach(spring -> spring.setPlayer(player));
         platformList.stream().forEach(platform -> platform.setPlayer(player));
         movingPlatformList.stream().forEach(movingPlatform -> movingPlatform.setPlayer(player));
         brokenPlatformList.stream().forEach(brokenPlatform -> brokenPlatform.setPlayer(player));
@@ -87,6 +96,7 @@ public class World {
         // brokenPlatform.move();
         castle.move();
         coinList.stream().forEach(coin -> coin.move());
+        springList.stream().forEach(spring -> spring.move());
         platformList.stream().forEach(platform -> platform.move());
         movingPlatformList.stream().forEach(movingPlatform -> movingPlatform.move());
         brokenPlatformList.stream().forEach(brokenPlatform -> brokenPlatform.move());
@@ -114,6 +124,10 @@ public class World {
 
     public List<Coin> getCoinList() {
         return coinList;
+    }
+
+    public List<Spring> getSpringList() {
+        return springList;
     }
 
     // public MovingPlatform getMovingPlatform() {
