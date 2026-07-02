@@ -183,12 +183,19 @@ public class MainView extends BaseView {
         switch (coinState) {
             case 0:
                 drawGameCharacter(coin, null, coinImageView);
+                break;
             case 1:
                 drawGameCharacter(coin, coinImage1, coinImageView);
+                break;
             case 2:
                 drawGameCharacter(coin, coinImage2, coinImageView);
+                break;
             case 3:
                 drawGameCharacter(coin, coinImage3, coinImageView);
+                break;
+            default:
+                drawGameCharacter(coin, null, coinImageView);
+                break;
         }
 
         Castle castle = world.getCastle();
@@ -276,4 +283,3 @@ public class MainView extends BaseView {
         drawImage(x, y, xSize, ySize, image, imageView);
     }
 }
-
