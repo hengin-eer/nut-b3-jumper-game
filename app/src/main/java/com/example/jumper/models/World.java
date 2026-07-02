@@ -1,0 +1,138 @@
+package com.example.jumper.models;
+
+import java.util.LinkedList;
+import java.util.List;
+
+public class World {
+    public static final int PLATFORM_COUNTS = 5;
+    public static final int MOVING_PLATFORM_COUNTS = 5;
+    public static final int BROKEN_PLATFORM_COUNTS = 5;
+    public static final int UFO_COUNTS = 6;
+
+    private Player player;
+    // private Platform platform;
+    private Coin coin;
+    private Castle castle;
+    // private MovingPlatform movingPlatform;
+    // private Ufo ufo;
+    // private BrokenPlatform brokenPlatform;
+    private List<Platform> platformList;
+    private List<MovingPlatform> movingPlatformList;
+    private List<BrokenPlatform> brokenPlatformList;
+    private List<Ufo> ufoList;
+    // TODO: coinの複製がこれ以降未実装なのでやろう
+    // private List<Coin> coinList;
+
+    public World() {
+        player = new Player(0, 60);
+        // platform = new Platform(400, 320);
+        coin = new Coin(150,450);
+        castle = new Castle(500, 6500);
+        // movingPlatform = new MovingPlatform(50, 700);
+        // ufo = new Ufo(0, 1100);
+        // brokenPlatform = new BrokenPlatform(50, 1000);
+
+        // 複数のプラットフォーム
+        platformList = new LinkedList<>();
+        for (int i = 0; i < PLATFORM_COUNTS; i++) {
+            Platform platform = new Platform(400 + i * 1200);
+            platformList.add(platform);
+        }
+
+        movingPlatformList = new LinkedList<>();
+        for (int i = 0; i < MOVING_PLATFORM_COUNTS; i++) {
+            MovingPlatform movingPlatform = new MovingPlatform(800 + i * 1200);
+            movingPlatformList.add(movingPlatform);
+        }
+
+        brokenPlatformList = new LinkedList<>();
+        for (int i = 0; i < BROKEN_PLATFORM_COUNTS; i++) {
+            BrokenPlatform brokenPlatform = new BrokenPlatform(1200 + i * 1200);
+            brokenPlatformList.add(brokenPlatform);
+        }
+
+        ufoList = new LinkedList<>();
+        for (int i = 0; i < UFO_COUNTS; i++) {
+            Ufo ufo = new Ufo(1100 + i * 1000);
+            ufoList.add(ufo);
+        }
+
+        // オブジェクトの接続
+        // NOTE: 主に接触判定のため
+        // platform.setPlayer(player);
+        // movingPlatform.setPlayer(player);
+        // ufo.setPlayer(player);
+        // brokenPlatform.setPlayer(player);
+        coin.setPlayer(player);
+        castle.setPlayer(player);
+        platformList.stream().forEach(platform -> platform.setPlayer(player));
+        movingPlatformList.stream().forEach(movingPlatform -> movingPlatform.setPlayer(player));
+        brokenPlatformList.stream().forEach(brokenPlatform -> brokenPlatform.setPlayer(player));
+        ufoList.stream().forEach(ufo -> ufo.setPlayer(player));
+    }
+
+    public void setPlayerXspeed(int xSpeed) {
+        player.setxSpeed(xSpeed);
+    }
+
+    public void move() {
+        player.move();
+        // platform.move();
+        // movingPlatform.move();
+        // ufo.move();
+        // brokenPlatform.move();
+        castle.move();
+        coin.move();
+        platformList.stream().forEach(platform -> platform.move());
+        movingPlatformList.stream().forEach(movingPlatform -> movingPlatform.move());
+        brokenPlatformList.stream().forEach(brokenPlatform -> brokenPlatform.move());
+        ufoList.stream().forEach(ufo -> ufo.move());
+    }
+
+    // getter
+    // ------
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    // public Platform getPlatform() {
+    //     return platform;
+    // }
+
+    public List<Platform> getPlatformList() {
+        return platformList;
+    }
+
+    public Coin getCoin() {
+        return coin;
+    }
+
+    public Castle getCastle() {
+        return castle;
+    }
+
+    // public MovingPlatform getMovingPlatform() {
+    //     return movingPlatform;
+    // }
+
+    public List<MovingPlatform> getMovingPlatformList() {
+        return movingPlatformList;
+    }
+
+    // public Ufo getUfo() {
+    //     return ufo;
+    // }
+
+    public List<Ufo> getUfoList() {
+        return ufoList;
+    }
+
+    // public BrokenPlatform getBrokenPlatform() {
+    //     return brokenPlatform;
+    // }
+
+    public List<BrokenPlatform> getBrokenPlatformList() {
+        return brokenPlatformList;
+    }
+}
