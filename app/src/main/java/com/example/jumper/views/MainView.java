@@ -41,6 +41,7 @@ public class MainView extends BaseView {
     Bitmap coinImage1;
     Bitmap coinImage2;
     Bitmap coinImage3;
+    Bitmap springImage;
     Bitmap castleImage;
     Bitmap movingPlatformImage;
     Bitmap ufoRightImage;
@@ -82,6 +83,7 @@ public class MainView extends BaseView {
         coinImage1 = loadImage(R.drawable.coin1);
         coinImage2 = loadImage(R.drawable.coin2);
         coinImage3 = loadImage(R.drawable.coin3);
+        springImage = loadImage(R.drawable.spring);
         castleImage = loadImage(R.drawable.castle);
         movingPlatformImage = loadImage(R.drawable.platform);
         ufoRightImage = loadImage(R.drawable.ufo_right);
@@ -223,7 +225,7 @@ public class MainView extends BaseView {
         for (int i = 0; i < World.SPRING_COUNTS; i++) {
             Spring spring = world.getSpringList().get(i);
             ImageView springImageView = springImageViewList.get(i);
-            drawGameCharacter(spring, platformImage, springImageView);
+            drawGameCharacter(spring, springImage, springImageView);
         }
 
         Castle castle = world.getCastle();
@@ -287,7 +289,7 @@ public class MainView extends BaseView {
         scoreTextView.setTextSize(32);
         scoreTextView.setTextColor(Color.BLUE);
         scoreTextView.setVisibility(View.VISIBLE);
-        drawTextViewRight(canvasBaseX + canvasWidth - 20, canvasBaseY + canvasHeight - 40, scoreTextView);
+        drawTextViewRight(canvasBaseX + canvasWidth - 20, canvasBaseY + canvasHeight - 70, scoreTextView);
 
         if (player.isDead()) {
             gameEndTextView.setText("Game Over !!");
