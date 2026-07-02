@@ -8,10 +8,10 @@ public class World {
     public static final int MOVING_PLATFORM_COUNTS = 5;
     public static final int BROKEN_PLATFORM_COUNTS = 5;
     public static final int UFO_COUNTS = 6;
+    public static final int COIN_COUNTS = 7;
 
     private Player player;
     // private Platform platform;
-    private Coin coin;
     private Castle castle;
     // private MovingPlatform movingPlatform;
     // private Ufo ufo;
@@ -20,13 +20,11 @@ public class World {
     private List<MovingPlatform> movingPlatformList;
     private List<BrokenPlatform> brokenPlatformList;
     private List<Ufo> ufoList;
-    // TODO: coinの複製がこれ以降未実装なのでやろう
-    // private List<Coin> coinList;
+    private List<Coin> coinList;
 
     public World() {
         player = new Player(0, 60);
         // platform = new Platform(400, 320);
-        coin = new Coin(150,450);
         castle = new Castle(500, 6500);
         // movingPlatform = new MovingPlatform(50, 700);
         // ufo = new Ufo(0, 1100);
@@ -57,14 +55,20 @@ public class World {
             ufoList.add(ufo);
         }
 
+        coinList = new LinkedList<>();
+        for (int i = 0; i < COIN_COUNTS; i++) {
+            Coin coin = new Coin(450 + i * 800);
+            coinList.add(coin);
+        }
+
         // オブジェクトの接続
         // NOTE: 主に接触判定のため
         // platform.setPlayer(player);
         // movingPlatform.setPlayer(player);
         // ufo.setPlayer(player);
         // brokenPlatform.setPlayer(player);
-        coin.setPlayer(player);
         castle.setPlayer(player);
+        coinList.stream().forEach(coin -> coin.setPlayer(player));
         platformList.stream().forEach(platform -> platform.setPlayer(player));
         movingPlatformList.stream().forEach(movingPlatform -> movingPlatform.setPlayer(player));
         brokenPlatformList.stream().forEach(brokenPlatform -> brokenPlatform.setPlayer(player));
@@ -82,7 +86,7 @@ public class World {
         // ufo.move();
         // brokenPlatform.move();
         castle.move();
-        coin.move();
+        coinList.stream().forEach(coin -> coin.move());
         platformList.stream().forEach(platform -> platform.move());
         movingPlatformList.stream().forEach(movingPlatform -> movingPlatform.move());
         brokenPlatformList.stream().forEach(brokenPlatform -> brokenPlatform.move());
@@ -104,12 +108,12 @@ public class World {
         return platformList;
     }
 
-    public Coin getCoin() {
-        return coin;
-    }
-
     public Castle getCastle() {
         return castle;
+    }
+
+    public List<Coin> getCoinList() {
+        return coinList;
     }
 
     // public MovingPlatform getMovingPlatform() {

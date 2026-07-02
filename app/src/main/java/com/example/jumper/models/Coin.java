@@ -6,8 +6,8 @@ public class Coin extends GameCharacter {
     private Player player;
     private boolean disappearFlag = false;
 
-    public Coin(int x, int y) {
-        super(x, y);
+    public Coin(int inity) {
+        super((int) (Math.random() * 601), inity + (int) (Math.random() * 601 - 300));
         this.xSize = 75;
         this.ySize = 75;
         this.count = 0;

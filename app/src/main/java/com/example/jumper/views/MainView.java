@@ -53,14 +53,15 @@ public class MainView extends BaseView {
     // -----
     private ImageView playerImageView;
     // private ImageView platformImageView;
-    private ImageView coinImageView;
     private ImageView castleImageView;
     // private ImageView movingPlatformImageView;
     // private ImageView ufoImageView;
     // private ImageView brokenPlatformImageView;
+    private TextView scoreTextView;
     private TextView gameEndTextView;
 
     private List<ImageView> platformImageViewList;
+    private List<ImageView> coinImageViewList;
     private List<ImageView> movingPlatformImageViewList;
     private List<ImageView> brokenPlatformImageViewList;
     private List<ImageView> ufoImageViewList;
@@ -106,8 +107,12 @@ public class MainView extends BaseView {
         }
 
         // coin
-        coinImageView = new ImageView(context);
-        constraintLayout.addView(coinImageView);
+        coinImageViewList = new LinkedList<>();
+        for (int i = 0; i < World.COIN_COUNTS; i++) {
+            ImageView coinImageView = new ImageView(context);
+            coinImageViewList.add(coinImageView);
+            constraintLayout.addView(coinImageView);
+        }
 
         // castle
         castleImageView = new ImageView(context);
@@ -150,6 +155,10 @@ public class MainView extends BaseView {
             constraintLayout.addView(brokenPlatformImageView);
         }
 
+        // score text
+        scoreTextView = new TextView(context);
+        constraintLayout.addView(scoreTextView);
+
         // gameend text
         gameEndTextView = new TextView(context);
         constraintLayout.addView(gameEndTextView);
@@ -178,24 +187,27 @@ public class MainView extends BaseView {
             drawGameCharacter(platform, platformImage, platformImageView);
         }
 
-        Coin coin = world.getCoin();
-        int coinState = coin.getState();
-        switch (coinState) {
-            case 0:
-                drawGameCharacter(coin, null, coinImageView);
-                break;
-            case 1:
-                drawGameCharacter(coin, coinImage1, coinImageView);
-                break;
-            case 2:
-                drawGameCharacter(coin, coinImage2, coinImageView);
-                break;
-            case 3:
-                drawGameCharacter(coin, coinImage3, coinImageView);
-                break;
-            default:
-                drawGameCharacter(coin, null, coinImageView);
-                break;
+        for (int i = 0; i < World.COIN_COUNTS; i++) {
+            Coin coin = world.getCoinList().get(i);
+            ImageView coinImageView = coinImageViewList.get(i);
+            int coinState = coin.getState();
+            switch (coinState) {
+                case 0:
+                    drawGameCharacter(coin, null, coinImageView);
+                    break;
+                case 1:
+                    drawGameCharacter(coin, coinImage1, coinImageView);
+                    break;
+                case 2:
+                    drawGameCharacter(coin, coinImage2, coinImageView);
+                    break;
+                case 3:
+                    drawGameCharacter(coin, coinImage3, coinImageView);
+                    break;
+                default:
+                    drawGameCharacter(coin, null, coinImageView);
+                    break;
+            }
         }
 
         Castle castle = world.getCastle();
@@ -255,6 +267,12 @@ public class MainView extends BaseView {
         }
 
         // GameEndの表示
+        scoreTextView.setText("Score: " + player.getPoint());
+        scoreTextView.setTextSize(24);
+        scoreTextView.setTextColor(Color.BLACK);
+        scoreTextView.setVisibility(View.VISIBLE);
+        drawTextView(20, canvasBaseY + canvasHeight - 40, scoreTextView);
+
         if (player.isDead()) {
             gameEndTextView.setText("Game Over !!");
             gameEndTextView.setTextSize(32);
